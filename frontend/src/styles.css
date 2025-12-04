@@ -3,14 +3,109 @@
 .App {
   font-family: sans-serif;
   text-align: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.App > .ant-space {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  width: 100%;
+}
+
+/* Change loader color */
+.ant-spin-dot-item {
+  background-color: #6f42c1 !important;
+}
+
+.ant-spin-lg .ant-spin-dot {
+  font-size: 20px;
+}
+
+.ant-spin-lg .ant-spin-dot i {
+  width: 30px;
+  height: 30px;
+  background-color: #6f42c1 !important;
 }
 
 body{
-  background: #f0f2f5;
+  background: #ffffff;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
 }
-
 
 .bg-gray-50{
   --tw-bg-opacity: 1;
   background-color: rgb(249 250 251/var(--tw-bg-opacity));
+}
+
+.ant-table-wrapper {
+  height: calc(100vh - 100px);
+  overflow: hidden;
+}
+
+.ant-table-body {
+  max-height: calc(100vh - 150px) !important;
+  height: calc(100vh - 150px) !important;
+}
+
+.ant-table-container .ant-table-body {
+  max-height: calc(100vh - 150px) !important;
+  height: calc(100vh - 150px) !important;
+}
+
+.App .ant-table-body {
+  max-height: calc(100vh - 150px) !important;
+  height: calc(100vh - 150px) !important;
+}
+
+/* Override inline styles with higher specificity */
+div[class*="ant-table-body"] {
+  max-height: calc(100vh - 150px) !important;
+}
+
+/* Add border radius and shadow to table */
+.ant-table-wrapper {
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  border: 1px solid #f0f0f0;
+}
+
+.ant-table {
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #f0f0f0;
+}
+
+.ant-table-container {
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #f0f0f0;
+}
+
+/* Add borders to table cells and rows */
+.ant-table-thead > tr > th {
+  border-bottom: 1px solid #f0f0f0;
+  border-right: 1px solid #f0f0f0;
+}
+
+.ant-table-thead > tr > th:last-child {
+  border-right: none;
+}
+
+.ant-table-tbody > tr > td {
+  border-bottom: 1px solid #f0f0f0;
+  border-right: 1px solid #f0f0f0;
+}
+
+.ant-table-tbody > tr > td:last-child {
+  border-right: none;
+}
+
+.ant-table-tbody > tr:last-child > td {
+  border-bottom: none;
 }

@@ -147,12 +147,23 @@ class Tabels extends React.Component {
         render: (text, record) => (
           <Space size="middle" key={record.token.toString()}>
             <a href={`/learning-analytics-dashboard/?meeting=${record.meetingId}&report=${record.token}`}>Analytics</a>
-            <a href={`/playback/presentation/2.3/${record.meetingId}`}>Recording</a>
+            {
+              record.hasRecording === true
+                ? <a href={`/playback/presentation/2.3/${record.meetingId}`}>Recording</a>
+                : null
+            }
           </Space>
         )
       },
     ];
-    return <Table rowKey="token" columns={columns} dataSource={this.props.data} scroll={{ y: 500 }} />;
+    const tableHeight = Math.max(window.innerHeight - 150, 700);
+    return <Table 
+      rowKey="token" 
+      columns={columns} 
+      dataSource={this.props.data} 
+      scroll={{ y: tableHeight }}
+      pagination={false}
+    />;
   }
 }
 

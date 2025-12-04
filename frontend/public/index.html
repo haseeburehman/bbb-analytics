@@ -27,7 +27,46 @@
       work correctly both with client-side routing and a non-root public URL.
       Learn how to configure a non-root public URL by running `npm run build`.
     -->
-  <title>bbb-analytics</title>
+  <title>VC-Analytics</title>
+  <script>
+    (function(){
+      var targetTitle = "VC-Analytics";
+      document.title = targetTitle;
+      var originalTitle = document.title;
+      Object.defineProperty(document, 'title', {
+        get: function() { return targetTitle; },
+        set: function(val) {
+          if (val !== targetTitle && !val.includes("VC-Analytics")) {
+            originalTitle = targetTitle;
+          } else {
+            originalTitle = val;
+          }
+        },
+        configurable: true
+      });
+      function enforceTitle() {
+        if (document.title !== targetTitle && !document.title.includes("VC-Analytics")) {
+          document.title = targetTitle;
+        }
+      }
+      var titleEl = document.querySelector('title');
+      if (titleEl) {
+        var observer = new MutationObserver(enforceTitle);
+        observer.observe(titleEl, { childList: true, subtree: true, characterData: true });
+      }
+      setInterval(enforceTitle, 10);
+      document.addEventListener('DOMContentLoaded', enforceTitle);
+      window.addEventListener('load', function() {
+        enforceTitle();
+        setTimeout(enforceTitle, 10);
+        setTimeout(enforceTitle, 50);
+        setTimeout(enforceTitle, 100);
+        setTimeout(enforceTitle, 200);
+        setTimeout(enforceTitle, 500);
+        setTimeout(enforceTitle, 1000);
+      });
+    })();
+  </script>
 </head>
 
 <body>

@@ -1,6 +1,5 @@
 #!/bin/bash
 BIGBLUEBUTTON="/etc/bigbluebutton/bigbluebutton-release"
-HTPASSED="/etc/nginx/.htpasswd"
 POST_EVENT_SCRIPT="/usr/local/bigbluebutton/core/scripts/post_events/update_analytics_data.rb"
 NGINX_CONFIG="/etc/bigbluebutton/nginx/analytics-dashboard.nginx"
 ROOT_PATH="/usr/lib/node_modules/bigbluebutton-analytics"
@@ -9,25 +8,9 @@ if [[ $(id -u) -ne 0 ]] ; then
     echo "Please run as root" ; exit 1 ;
 fi
 
-if  ! which htpasswd > /dev/null; then
-    echo "Installing apache2-utils"
-    sudo apt-get install -y apache2-utils
-fi
-
-#set default user and password
-if [ ! -f $HTPASSED ]; then
-    sudo touch $HTPASSED
-    bash $ROOT_PATH/bin/utils/create_or_update_user.sh admin admin123
-else
-    bash $ROOT_PATH/bin/utils/create_or_update_user.sh admin admin123
-fi
-
-
 # Add nginx config script
 cat << EOF > $NGINX_CONFIG
         location /analytics {
-            auth_basic "Restricted Content";
-            auth_basic_user_file /etc/nginx/.htpasswd;
             root /var/www/bigbluebutton-default/;
         }
 EOF
